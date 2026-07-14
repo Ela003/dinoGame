@@ -6,7 +6,7 @@ import sys
 pygame.init()
 
 
-SCREEN_WIDTH = 8000
+SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 400
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
