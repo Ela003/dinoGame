@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: dino-game
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python DinoGame.py"
+    envVars:
+      - key: DINO_HEADLESS
+        value: "true"

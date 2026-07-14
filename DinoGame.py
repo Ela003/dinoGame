@@ -1,6 +1,20 @@
-import pygame
+import os
 import random
 import sys
+from pathlib import Path
+
+import pygame
+
+BASE_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = BASE_DIR / "assets"
+
+
+def get_asset_path(filename):
+    return str(ASSETS_DIR / filename)
+
+
+if os.environ.get("DINO_HEADLESS", "").lower() in {"1", "true", "yes"}:
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
 # ----------------- SETUP -----------------
 pygame.init()
@@ -13,10 +27,10 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("Dino Run")
 
 # Load Images
-dino_img = pygame.image.load("assets/dino.png").convert_alpha()
+dino_img = pygame.image.load(get_asset_path("dino.png")).convert_alpha()
 dino_img = pygame.transform.scale(dino_img, (50, 50))
 
-cactus_img = pygame.image.load("assets/fire.png").convert_alpha()
+cactus_img = pygame.image.load(get_asset_path("fire.png")).convert_alpha()
 cactus_img = pygame.transform.scale(cactus_img, (30, 60))
 
 clock = pygame.time.Clock()
@@ -246,5 +260,12 @@ def main():
         clock.tick(FPS)
 
 
-if __name__ == "__main__":
+def run_game(headless=False):
+    if headless:
+        os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+
     main()
+
+
+if __name__ == "__main__":
+    run_game(headless=os.environ.get("DINO_HEADLESS", "").lower() in {"1", "true", "yes"})
