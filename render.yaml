@@ -3,7 +3,8 @@ services:
     name: dino-game
     env: python
     plan: free
-    buildCommand: "pip install -r requirements.txt"
+    runtime: python-3.13
+    buildCommand: "pip install --upgrade pip setuptools wheel && pip install --only-binary=:all: -r requirements.txt"
     startCommand: "python DinoGame.py"
     envVars:
       - key: DINO_HEADLESS
